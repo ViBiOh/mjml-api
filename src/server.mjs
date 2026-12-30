@@ -1,5 +1,5 @@
-import cluster from 'cluster';
-import telemetry from './telemetry.mjs';
+import cluster from "cluster";
+import telemetry from "./telemetry.mjs";
 
 const SHUTDOWN_TIMEOUT_MS = 10000;
 const RESPAWN_DELAY_MS = 1000;
@@ -33,13 +33,13 @@ function init(app, options) {
     }
     stopping = true;
 
-    telemetry.logger.info('Stopping HTTP server');
+    telemetry.logger.info("Stopping HTTP server");
     forceExitAfterTimeout();
     server.close(() => exitAfterFlush(0));
   };
 
-  process.on('SIGTERM', stop);
-  process.on('SIGINT', stop);
+  process.on("SIGTERM", stop);
+  process.on("SIGINT", stop);
 
   if (options.listenDuration !== 0) {
     telemetry.logger.info(
@@ -61,7 +61,7 @@ function initPrimary(options) {
     cluster.fork();
   }
 
-  cluster.on('exit', (worker, code, signal) => {
+  cluster.on("exit", (worker, code, signal) => {
     if (stopping) {
       if (Object.keys(cluster.workers).length === 0) {
         exitAfterFlush(0);
@@ -87,7 +87,7 @@ function initPrimary(options) {
     }
     stopping = true;
 
-    telemetry.logger.info('Stopping workers');
+    telemetry.logger.info("Stopping workers");
     forceExitAfterTimeout();
 
     const workers = Object.values(cluster.workers);
@@ -96,11 +96,11 @@ function initPrimary(options) {
       return;
     }
 
-    workers.forEach((worker) => worker.kill('SIGTERM'));
+    workers.forEach((worker) => worker.kill("SIGTERM"));
   };
 
-  process.on('SIGTERM', stop);
-  process.on('SIGINT', stop);
+  process.on("SIGTERM", stop);
+  process.on("SIGINT", stop);
 }
 
 export default {

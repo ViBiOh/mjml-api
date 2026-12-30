@@ -1,25 +1,25 @@
-import * as otelsdk from '@opentelemetry/sdk-node';
-import { HttpInstrumentation } from '@opentelemetry/instrumentation-http';
-import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-grpc';
-import { OTLPMetricExporter } from '@opentelemetry/exporter-metrics-otlp-grpc';
-import { RuntimeNodeInstrumentation } from '@opentelemetry/instrumentation-runtime-node';
-import { ATTR_SERVICE_VERSION } from '@opentelemetry/semantic-conventions';
-import opentelemetry from '@opentelemetry/api';
-import winston from 'winston';
-import { PeriodicExportingMetricReader } from '@opentelemetry/sdk-metrics';
-import { resourceFromAttributes, envDetector } from '@opentelemetry/resources';
+import * as otelsdk from "@opentelemetry/sdk-node";
+import { HttpInstrumentation } from "@opentelemetry/instrumentation-http";
+import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-grpc";
+import { OTLPMetricExporter } from "@opentelemetry/exporter-metrics-otlp-grpc";
+import { RuntimeNodeInstrumentation } from "@opentelemetry/instrumentation-runtime-node";
+import { ATTR_SERVICE_VERSION } from "@opentelemetry/semantic-conventions";
+import opentelemetry from "@opentelemetry/api";
+import winston from "winston";
+import { PeriodicExportingMetricReader } from "@opentelemetry/sdk-metrics";
+import { resourceFromAttributes, envDetector } from "@opentelemetry/resources";
 
-const sdkDisabled = process.env.OTEL_SDK_DISABLED === 'true';
+const sdkDisabled = process.env.OTEL_SDK_DISABLED === "true";
 
 if (!sdkDisabled && !process.env.OTEL_ENDPOINT_URL) {
-  throw new Error('OTEL_ENDPOINT_URL is required');
+  throw new Error("OTEL_ENDPOINT_URL is required");
 }
 
 const resourceAttributes = Object.fromEntries(
   Object.entries({
     ...envDetector.detect().attributes,
     [ATTR_SERVICE_VERSION]: process.env.VERSION,
-    'git.commit.sha': process.env.GIT_SHA,
+    "git.commit.sha": process.env.GIT_SHA,
   }).filter(([, value]) => value !== undefined),
 );
 
@@ -70,8 +70,8 @@ function createSDK() {
     }),
     views: [
       {
-        meterName: '@opentelemetry/instrumentation-http',
-        attributeKeys: ['http.request.method', 'http.response.status_code'],
+        meterName: "@opentelemetry/instrumentation-http",
+        attributeKeys: ["http.request.method", "http.response.status_code"],
       },
     ],
   });
@@ -87,7 +87,7 @@ async function shutdown() {
   try {
     await sdk?.shutdown();
   } catch (err) {
-    logger.error('telemetry shutdown failed', { error: err.message });
+    logger.error("telemetry shutdown failed", { error: err.message });
   }
 }
 

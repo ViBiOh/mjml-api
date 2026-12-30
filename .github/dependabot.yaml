@@ -24,7 +24,7 @@ updates:
     groups:
       opentelemetry:
         patterns:
-          - '@opentelemetry/*'
+          - "@opentelemetry/*"
 
   - package-ecosystem: docker
     directory: /

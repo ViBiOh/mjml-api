@@ -16,10 +16,10 @@ permissions:
 on:
   push:
     tags:
-      - '*'
+      - "*"
 
 env:
-  SCRIPTS_NO_INTERACTIVE: 'true'
+  SCRIPTS_NO_INTERACTIVE: "true"
 
 defaults:
   run:
